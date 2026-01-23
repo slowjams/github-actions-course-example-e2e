@@ -1,8 +1,9 @@
 name: E2E tests
 
 on:
-  workflow_dispatch:
-  workflow_call:
+  workflow_dispatch:  # <---------
+                                 # <--------common pattern for running workflows and being resuable workflow
+  workflow_call:      # <--------- 
 
 jobs:
   e2e-tests:
@@ -10,6 +11,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          repository: slowjams/github-actions-course-example-e2e
+          ref: main
       - name: Setup node
         uses: actions/setup-node@v4
         with:
